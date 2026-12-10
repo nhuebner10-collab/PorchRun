@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign up to drive — PorchRun</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/porchrun-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="proto"><b>PROTOTYPE</b> · Mock form · Nothing is submitted or saved</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="home.html" aria-label="PorchRun home"><img src="assets/porchrun-wordmark.svg" alt="PorchRun"></a>
+    <nav class="nav"><a class="btn btn-ghost btn-sm" href="home.html">Back to home</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="signup-hero">
+    <div class="wrap">
+      <p class="kicker">Driver sign-up</p>
+      <h1>Let's get you on the road.</h1>
+      <p>Tell us a little about you. It takes about two minutes.</p>
+      <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+      <div class="progress-label">Step 1 of 3 · Your details</div>
+    </div>
+  </section>
+
+  <div class="form-shell">
+    <div class="wrap signup-grid">
+      <form class="form-card" id="signup" novalidate action="#" method="get" autocomplete="on">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="First and last name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123">
+        </div>
+        <div class="field">
+          <label for="zip">ZIP code</label>
+          <input id="zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="5-digit ZIP">
+          <span class="hint">We use this to see where drivers are signing up.</span>
+        </div>
+
+        <fieldset>
+          <legend>Vehicle type</legend>
+          <div class="tiles">
+            <label class="tile"><input type="radio" name="vehicle" value="car" checked><span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M3 16h18v3a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-11v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+              Car</span></label>
+            <label class="tile"><input type="radio" name="vehicle" value="suv"><span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l1.2-6A2 2 0 0 1 6.2 7.5h11.6A2 2 0 0 1 19.8 9L21 15"/><path d="M2 15h20v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V18h-13v.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><path d="M6 11h12"/></svg>
+              SUV</span></label>
+            <label class="tile"><input type="radio" name="vehicle" value="truck"><span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11v9H2z"/><path d="M13 11h4.5l3.5 3.5V17h-8"/><circle cx="6" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+              Pickup truck</span></label>
+            <label class="tile"><input type="radio" name="vehicle" value="van"><span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a2 2 0 0 1 2-2h11l6 5v6H2z"/><path d="M13 6v5h8"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+              Van</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>When can you drive?</legend>
+          <div class="pills">
+            <label class="pill"><input type="checkbox" name="avail" value="weekday-mornings" checked><span>Weekday mornings</span></label>
+            <label class="pill"><input type="checkbox" name="avail" value="weekday-afternoons"><span>Weekday afternoons</span></label>
+            <label class="pill"><input type="checkbox" name="avail" value="evenings" checked><span>Evenings</span></label>
+            <label class="pill"><input type="checkbox" name="avail" value="weekends"><span>Weekends</span></label>
+          </div>
+        </fieldset>
+
+        <label class="consent">
+          <input type="checkbox" name="consent">
+          <span>I agree to be contacted about driving with PorchRun. I understand PorchRun is an independent service and is not affiliated with any retailer.</span>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit">Continue</button>
+        <div class="mock-result" id="mock-result" role="status">This is a prototype, so nothing was submitted or saved. A real sign-up would continue to license, insurance, and background-check steps.</div>
+        <p class="form-note">Prototype form · nothing you type here is sent or stored.</p>
+      </form>
+
+      <aside class="next-steps">
+        <h2>What happens next</h2>
+        <ol class="mini-steps">
+          <li>Share your details and availability</li>
+          <li>Upload your license and proof of insurance</li>
+          <li>Complete a background check</li>
+          <li>Go online and start accepting offers</li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="home.html" aria-label="PorchRun home"><img src="assets/porchrun-wordmark-light.svg" alt="PorchRun"></a>
+    <div class="legal" style="margin-top:20px">
+      <strong>Independent service. Not affiliated with any retailer.</strong>
+      <span>Prototype design preview. Not a live service.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mock form: never submits anywhere.
+  document.getElementById('signup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = document.getElementById('mock-result');
+    r.classList.add('show');
+    r.scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+</script>
+</body>
+</html>

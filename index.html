@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the PorchRun waitlist — Alma, WI &amp; nearby rural towns</title>
+<meta name="description" content="Join the PorchRun waitlist for everyday essentials from local dollar and general stores, delivered to your porch. For customers and drivers around Alma, Wisconsin.">
+<link rel="icon" href="assets/porchrun-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="waitlist.css">
+</head>
+<body>
+
+<header class="wl-top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PorchRun home"><img src="assets/porchrun-wordmark.svg" alt="PorchRun"></a>
+    <span class="wl-area">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Alma, WI &amp; nearby
+    </span>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="wl-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span> Waitlist for Alma &amp; nearby rural towns</span>
+      <h1>Everyday essentials from local dollar and general stores, <em>delivered to your porch.</em></h1>
+      <p class="lead">PorchRun is a local delivery service for small towns. Join the waitlist to tell us whether you want deliveries, want to drive, or both.</p>
+      <div class="wl-soon">
+        <span>Delivery prices: coming soon</span>
+        <span>Driver pay: coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST FORM -->
+  <div class="wl-form-shell" id="join">
+    <div class="wrap">
+      <div class="wl-card">
+
+        <!--
+        ======================================================================
+        FORM SERVICE: FormSubmit.co (free, no account). Both forms POST to the
+        same endpoint; the hidden "role" field (customer / driver) and the
+        _subject value tell the two lists apart in the email Nick receives.
+
+        ENDPOINT: both <form> tags post to FormSubmit's random alias for this
+        form (activated), so the destination email address is not exposed in
+        the page source. The alias is a form-specific string; to change the
+        destination or re-create it, submit once to
+        https://formsubmit.co/<email> and use the new alias from the activation email.
+
+        Hidden fields: _subject, _template=table, _next (redirect after a real
+        submit; shows the thank-you card via ?joined=1), _honey (spam trap, must
+        stay empty). Captcha is left ON (FormSubmit default).
+
+        To move to Formspree / Tally / a Google Sheet later, change only the
+        action URL (and keep the field "name" attributes).
+        ======================================================================
+        -->
+
+        <div class="tabs" role="tablist" aria-label="Choose how you want to join">
+          <button class="tab" role="tab" id="tab-customer" aria-controls="panel-customer" aria-selected="true" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            I want deliveries
+          </button>
+          <button class="tab" role="tab" id="tab-driver" aria-controls="panel-driver" aria-selected="false" type="button" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.2 16.5l6-2.7M19.8 16.5l-6-2.7"/></svg>
+            I want to drive
+          </button>
+        </div>
+
+        <!-- CUSTOMER PANEL -->
+        <div class="panel" role="tabpanel" id="panel-customer" aria-labelledby="tab-customer">
+          <form class="wl-form" action="https://formsubmit.co/9e8b82c7ce177c7dcd56c1d7b15f7652" method="POST">
+            <input type="hidden" name="role" value="customer">
+            <input type="hidden" name="_subject" value="PorchRun waitlist: customer">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://nhuebner10-collab.github.io/porchrun/?joined=1">
+            <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <p class="panel-intro"><b>Get on the delivery list.</b> Tell us where you are so we know where to start.</p>
+            <div class="field">
+              <label for="c-name">Name</label>
+              <input id="c-name" required name="name" type="text" autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" required name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="c-zip">ZIP code</label>
+              <input id="c-zip" required name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="5-digit ZIP">
+            </div>
+            <fieldset class="freq">
+              <legend>How often would you order?</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="frequency" value="few-times-week" required><span>A few times a week</span></label>
+                <label class="pill"><input type="radio" name="frequency" value="weekly"><span>About once a week</span></label>
+                <label class="pill"><input type="radio" name="frequency" value="few-times-month"><span>A few times a month</span></label>
+                <label class="pill"><input type="radio" name="frequency" value="occasionally"><span>Only occasionally</span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary btn-block" type="submit">Join the waitlist</button>
+            <p class="wl-privacy">We'll only use your info to contact you about PorchRun launching in your area. Reply STOP or email us to be removed anytime.</p>
+          </form>
+        </div>
+
+        <!-- DRIVER PANEL -->
+        <div class="panel" role="tabpanel" id="panel-driver" aria-labelledby="tab-driver" hidden>
+          <form class="wl-form" action="https://formsubmit.co/9e8b82c7ce177c7dcd56c1d7b15f7652" method="POST">
+            <input type="hidden" name="role" value="driver">
+            <input type="hidden" name="_subject" value="PorchRun waitlist: driver">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://nhuebner10-collab.github.io/porchrun/?joined=1&as=driver">
+            <input type="text" name="_honey" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <p class="panel-intro"><b>Get on the driver list.</b> Tell us where you'd like to drive and what you drive.</p>
+            <div class="field">
+              <label for="d-name">Name</label>
+              <input id="d-name" required name="name" type="text" autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="d-email">Email</label>
+              <input id="d-email" required name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="d-phone">Phone</label>
+              <input id="d-phone" required name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123">
+            </div>
+            <div class="field">
+              <label for="d-zip">ZIP code</label>
+              <input id="d-zip" required name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="5-digit ZIP">
+            </div>
+            <fieldset>
+              <legend>Vehicle type</legend>
+              <div class="tiles">
+                <label class="tile"><input type="radio" name="vehicle" value="car" required><span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M3 16h18v3a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1h-11v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg>
+                  Car</span></label>
+                <label class="tile"><input type="radio" name="vehicle" value="suv"><span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l1.2-6A2 2 0 0 1 6.2 7.5h11.6A2 2 0 0 1 19.8 9L21 15"/><path d="M2 15h20v3.5a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1V18h-13v.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/><path d="M6 11h12"/></svg>
+                  SUV</span></label>
+                <label class="tile"><input type="radio" name="vehicle" value="truck"><span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11v9H2z"/><path d="M13 11h4.5l3.5 3.5V17h-8"/><circle cx="6" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>
+                  Pickup truck</span></label>
+                <label class="tile"><input type="radio" name="vehicle" value="van"><span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a2 2 0 0 1 2-2h11l6 5v6H2z"/><path d="M13 6v5h8"/><circle cx="6.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+                  Van</span></label>
+              </div>
+            </fieldset>
+            <button class="btn btn-primary btn-block" type="submit">Join the driver waitlist</button>
+            <p class="wl-privacy">We'll only use your info to contact you about PorchRun launching in your area. Reply STOP or email us to be removed anytime.</p>
+          </form>
+        </div>
+
+        <!-- MOCK THANK-YOU STATE -->
+        <div class="thanks" id="thanks" role="status" aria-live="polite">
+          <div class="thanks-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+          </div>
+          <h2>Thanks, you're on the list!</h2>
+                    <p id="thanks-text">We'll be in touch about PorchRun launching in your area.</p>
+          <a class="btn btn-ghost" href="index.html" id="thanks-back">Back to the form</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY JOIN EARLY -->
+  <section class="why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Why join early</p>
+        <h2>Help bring PorchRun to your town.</h2>
+      </div>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <div><h3>Show demand in your town</h3><p>Every sign-up shows us where people want local delivery, on both the customer and driver side.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><h3>Help shape the service</h3><p>Tell us what you'd order or when you'd drive. Early feedback helps us plan how PorchRun works.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div>
+          <div><h3>No commitment</h3><p>Joining the waitlist is free and doesn't sign you up for anything. It simply tells us you're interested.</p></div>
+        </div>
+      </div>
+      <div class="soon-note">
+        <div class="soon-row"><span>Delivery prices</span><b>Coming soon</b></div>
+        <div class="soon-row"><span>Driver pay</span><b>Coming soon</b></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="PorchRun home"><img src="assets/porchrun-wordmark-light.svg" alt="PorchRun"></a>
+    <div class="legal" style="margin-top:20px">
+      <strong>Independent service. Not affiliated with any retailer.</strong>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var tablist = document.querySelector('.tabs');
+  var thanks = document.getElementById('thanks');
+  var thanksText = document.getElementById('thanks-text');
+
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        selectTab(tabs[(i + 1) % tabs.length], true);
+      }
+    });
+  });
+
+  // Deep link: /#driver opens the driver tab, /#customer the customer tab
+  function fromHash() {
+    if (location.hash === '#driver') selectTab(document.getElementById('tab-driver'));
+    if (location.hash === '#customer') selectTab(document.getElementById('tab-customer'));
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+
+  // Thank-you state: FormSubmit redirects here with ?joined=1 (see _next in each form).
+  var params = new URLSearchParams(location.search);
+  if (params.get('joined') === '1') {
+    var isDriver = params.get('as') === 'driver';
+    thanksText.textContent = isDriver
+      ? "You're on the driver list. We'll contact you about PorchRun launching in your area."
+      : "You're on the delivery list. We'll contact you about PorchRun launching in your area.";
+    tablist.hidden = true;
+    document.querySelectorAll('.panel').forEach(function (p) { p.hidden = true; });
+    thanks.classList.add('show');
+    var join = document.getElementById('join');
+    if (join && join.scrollIntoView) join.scrollIntoView({ block: 'center' });
+  }
+})();
+</script>
+</body>
+</html>

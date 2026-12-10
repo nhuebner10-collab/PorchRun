@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Driver dashboard (preview) — PorchRun</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/porchrun-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="app">
+
+<div class="app-shell">
+  <div class="proto"><b>PROTOTYPE</b> · Mock driver dashboard with example data.</div>
+
+  <header class="app-top">
+    <a class="brand" href="home.html" aria-label="PorchRun home"><img src="assets/porchrun-wordmark.svg" alt="PorchRun"></a>
+    <div class="avatar" aria-label="Driver profile">D</div>
+  </header>
+
+  <div class="app-greet">
+    <h1>Hi, driver</h1>
+    <p>2 offers available near you.</p>
+  </div>
+
+  <div class="status">
+    <div class="l">
+      <span class="online-dot"></span>
+      <div>Online<small>Receiving offers</small></div>
+    </div>
+    <label class="switch"><input type="checkbox" checked aria-label="Online status"><i></i></label>
+  </div>
+
+  <!-- Earnings this week -->
+  <section class="week-card" aria-labelledby="wk">
+    <div class="week-head">
+      <span id="wk">Earnings this week</span>
+      <span class="example-tag">Example</span>
+    </div>
+    <div class="week-amt">$186.50</div>
+    <div class="bars" aria-hidden="true">
+      <div><b style="height:30%"></b><span>M</span></div>
+      <div><b style="height:52%"></b><span>T</span></div>
+      <div><b style="height:22%"></b><span>W</span></div>
+      <div class="today"><b style="height:78%"></b><span>T</span></div>
+      <div><b class="empty" style="height:14%"></b><span>F</span></div>
+      <div><b class="empty" style="height:14%"></b><span>S</span></div>
+      <div><b class="empty" style="height:14%"></b><span>S</span></div>
+    </div>
+    <div class="week-foot">
+      <div><b>14</b>Trips</div>
+      <div><b>11.5 h</b>Online</div>
+      <div><b>$24.00</b>Tips</div>
+    </div>
+  </section>
+
+  <div class="example-banner">All amounts and offers on this screen are example data.</div>
+
+  <!-- Available offers -->
+  <section class="app-sec" aria-labelledby="offers">
+    <div class="app-sec-head">
+      <h2 id="offers">Available offers</h2>
+      <a href="#">Map view</a>
+    </div>
+    <div class="offer-list">
+
+      <article class="offer">
+        <div class="offer-top">
+          <div>
+            <div class="offer-type">Shop &amp; deliver</div>
+            <div style="font-size:13px;color:var(--muted);font-weight:600">Pickup in ~6 min</div>
+          </div>
+          <div class="offer-pay">$14.50<small>Example payout</small></div>
+        </div>
+        <div class="stops">
+          <div class="stop">
+            <span class="pin"><i></i></span>
+            <div><div class="lbl">Pickup store</div><div class="name">Local dollar &amp; general store</div><div class="sub">Main St · 1.1 mi away</div></div>
+          </div>
+          <div class="stop drop">
+            <span class="pin"><i></i></span>
+            <div><div class="lbl">Drop-off</div><div class="name">Customer's porch</div><div class="sub">3.2 mi from store · leave at door</div></div>
+          </div>
+        </div>
+        <div class="offer-stats">
+          <div><b>3.2 mi</b><span>Drop-off distance</span></div>
+          <div><b>~35 min</b><span>Est. time</span></div>
+          <div><b>12</b><span>Items</span></div>
+        </div>
+        <div class="offer-actions">
+          <button class="btn btn-ghost" type="button">Decline</button>
+          <button class="btn btn-gold" type="button">Accept offer</button>
+        </div>
+      </article>
+
+      <article class="offer">
+        <div class="offer-top">
+          <div>
+            <div class="offer-type">Shop &amp; deliver</div>
+            <div style="font-size:13px;color:var(--muted);font-weight:600">Pickup in ~12 min</div>
+          </div>
+          <div class="offer-pay">$22.00<small>Example payout</small></div>
+        </div>
+        <div class="stops">
+          <div class="stop">
+            <span class="pin"><i></i></span>
+            <div><div class="lbl">Pickup store</div><div class="name">Neighborhood general store</div><div class="sub">River Rd · 2.0 mi away</div></div>
+          </div>
+          <div class="stop drop">
+            <span class="pin"><i></i></span>
+            <div><div class="lbl">Drop-off</div><div class="name">Customer's porch</div><div class="sub">8.6 mi from store · rural route</div></div>
+          </div>
+        </div>
+        <div class="offer-stats">
+          <div><b>8.6 mi</b><span>Drop-off distance</span></div>
+          <div><b>~50 min</b><span>Est. time</span></div>
+          <div><b>18</b><span>Items</span></div>
+        </div>
+        <div class="offer-actions">
+          <button class="btn btn-ghost" type="button">Decline</button>
+          <button class="btn btn-gold" type="button">Accept offer</button>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="app-sec" aria-labelledby="recent">
+    <div class="app-sec-head"><h2 id="recent">Recent trips</h2></div>
+    <div class="trip-row"><div class="t"><b>Shop &amp; deliver · Today, 1:40 PM</b><span>2.8 mi · 9 items</span></div><div class="amt">$12.25</div></div>
+    <div class="trip-row"><div class="t"><b>Shop &amp; deliver · Today, 11:05 AM</b><span>1.4 mi · 6 items</span></div><div class="amt">$9.00</div></div>
+  </section>
+
+  <p style="text-align:center;font-size:12px;color:var(--muted);padding:22px 20px 0">Independent service. Not affiliated with any retailer.</p>
+
+  <nav class="app-nav" aria-label="Driver app">
+    <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Offers</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>Earnings</a>
+    <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Account</a>
+  </nav>
+</div>
+
+</body>
+</html>

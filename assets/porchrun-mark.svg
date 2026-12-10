@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="PorchRun icon">
+  <title>PorchRun icon</title>
+  <g>
+    <rect x="0" y="0" width="48" height="48" rx="14" fill="#0F5E4B"/>
+    <path d="M16 35 C16 24, 32 27, 32 16" fill="none" stroke="#F4EFE3" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+    <circle cx="16" cy="35" r="4.2" fill="#F4B942" stroke="#0F5E4B" stroke-width="1.6"/>
+    <path d="M32 9.5c-3.6 0-6.3 2.8-6.3 6.2 0 4.6 6.3 10 6.3 10s6.3-5.4 6.3-10c0-3.4-2.7-6.2-6.3-6.2z" fill="#F4B942"/>
+    <circle cx="32" cy="15.6" r="2.3" fill="#0F5E4B"/>
+  </g>
+</svg>
