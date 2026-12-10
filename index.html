@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Join the PorchRun waitlist — Alma, WI &amp; nearby rural towns</title>
-<meta name="description" content="Join the PorchRun waitlist for everyday essentials from local dollar and general stores, delivered to your porch. For customers and drivers around Alma, Wisconsin.">
+<title>Join the PorchRun waitlist — small towns and rural areas across the U.S.</title>
+<meta name="description" content="Join the PorchRun waitlist for everyday essentials from local dollar and general stores, delivered to your porch. For customers and drivers in small towns and rural areas across the U.S.">
 <link rel="icon" href="assets/porchrun-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="waitlist.css">
@@ -16,7 +16,7 @@
     <a class="brand" href="index.html" aria-label="PorchRun home"><img src="assets/porchrun-wordmark.svg" alt="PorchRun"></a>
     <span class="wl-area">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-      Alma, WI &amp; nearby
+      Small towns, U.S.
     </span>
   </div>
 </header>
@@ -25,9 +25,9 @@
   <!-- HERO -->
   <section class="wl-hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span> Waitlist for Alma &amp; nearby rural towns</span>
+      <span class="eyebrow"><span class="dot"></span> Waitlist for small towns and rural areas across the U.S.</span>
       <h1>Everyday essentials from local dollar and general stores, <em>delivered to your porch.</em></h1>
-      <p class="lead">PorchRun is a local delivery service for small towns. Join the waitlist to tell us whether you want deliveries, want to drive, or both.</p>
+      <p class="lead">PorchRun delivers in small towns and rural areas across the U.S. Join the waitlist to tell us whether you want deliveries, want to drive, or both.</p>
       <div class="wl-soon">
         <span>Delivery prices: coming soon</span>
         <span>Driver pay: coming soon</span>
@@ -89,9 +89,68 @@
               <label for="c-email">Email</label>
               <input id="c-email" required name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
             </div>
-            <div class="field">
-              <label for="c-zip">ZIP code</label>
-              <input id="c-zip" required name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="5-digit ZIP">
+            <div class="field-row">
+              <div class="field">
+                <label for="c-state">State</label>
+                <select id="c-state" name="state" required autocomplete="address-level1">
+                  <option value="" selected>Select</option>
+                  <option value="AL">Alabama</option>
+                  <option value="AK">Alaska</option>
+                  <option value="AZ">Arizona</option>
+                  <option value="AR">Arkansas</option>
+                  <option value="CA">California</option>
+                  <option value="CO">Colorado</option>
+                  <option value="CT">Connecticut</option>
+                  <option value="DE">Delaware</option>
+                  <option value="DC">District of Columbia</option>
+                  <option value="FL">Florida</option>
+                  <option value="GA">Georgia</option>
+                  <option value="HI">Hawaii</option>
+                  <option value="ID">Idaho</option>
+                  <option value="IL">Illinois</option>
+                  <option value="IN">Indiana</option>
+                  <option value="IA">Iowa</option>
+                  <option value="KS">Kansas</option>
+                  <option value="KY">Kentucky</option>
+                  <option value="LA">Louisiana</option>
+                  <option value="ME">Maine</option>
+                  <option value="MD">Maryland</option>
+                  <option value="MA">Massachusetts</option>
+                  <option value="MI">Michigan</option>
+                  <option value="MN">Minnesota</option>
+                  <option value="MS">Mississippi</option>
+                  <option value="MO">Missouri</option>
+                  <option value="MT">Montana</option>
+                  <option value="NE">Nebraska</option>
+                  <option value="NV">Nevada</option>
+                  <option value="NH">New Hampshire</option>
+                  <option value="NJ">New Jersey</option>
+                  <option value="NM">New Mexico</option>
+                  <option value="NY">New York</option>
+                  <option value="NC">North Carolina</option>
+                  <option value="ND">North Dakota</option>
+                  <option value="OH">Ohio</option>
+                  <option value="OK">Oklahoma</option>
+                  <option value="OR">Oregon</option>
+                  <option value="PA">Pennsylvania</option>
+                  <option value="RI">Rhode Island</option>
+                  <option value="SC">South Carolina</option>
+                  <option value="SD">South Dakota</option>
+                  <option value="TN">Tennessee</option>
+                  <option value="TX">Texas</option>
+                  <option value="UT">Utah</option>
+                  <option value="VT">Vermont</option>
+                  <option value="VA">Virginia</option>
+                  <option value="WA">Washington</option>
+                  <option value="WV">West Virginia</option>
+                  <option value="WI">Wisconsin</option>
+                  <option value="WY">Wyoming</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="c-zip">ZIP code</label>
+                <input id="c-zip" required name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="ZIP">
+              </div>
             </div>
             <fieldset class="freq">
               <legend>How often would you order?</legend>
@@ -128,9 +187,68 @@
               <label for="d-phone">Phone</label>
               <input id="d-phone" required name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123">
             </div>
-            <div class="field">
-              <label for="d-zip">ZIP code</label>
-              <input id="d-zip" required name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="5-digit ZIP">
+            <div class="field-row">
+              <div class="field">
+                <label for="d-state">State</label>
+                <select id="d-state" name="state" required autocomplete="address-level1">
+                  <option value="" selected>Select</option>
+                  <option value="AL">Alabama</option>
+                  <option value="AK">Alaska</option>
+                  <option value="AZ">Arizona</option>
+                  <option value="AR">Arkansas</option>
+                  <option value="CA">California</option>
+                  <option value="CO">Colorado</option>
+                  <option value="CT">Connecticut</option>
+                  <option value="DE">Delaware</option>
+                  <option value="DC">District of Columbia</option>
+                  <option value="FL">Florida</option>
+                  <option value="GA">Georgia</option>
+                  <option value="HI">Hawaii</option>
+                  <option value="ID">Idaho</option>
+                  <option value="IL">Illinois</option>
+                  <option value="IN">Indiana</option>
+                  <option value="IA">Iowa</option>
+                  <option value="KS">Kansas</option>
+                  <option value="KY">Kentucky</option>
+                  <option value="LA">Louisiana</option>
+                  <option value="ME">Maine</option>
+                  <option value="MD">Maryland</option>
+                  <option value="MA">Massachusetts</option>
+                  <option value="MI">Michigan</option>
+                  <option value="MN">Minnesota</option>
+                  <option value="MS">Mississippi</option>
+                  <option value="MO">Missouri</option>
+                  <option value="MT">Montana</option>
+                  <option value="NE">Nebraska</option>
+                  <option value="NV">Nevada</option>
+                  <option value="NH">New Hampshire</option>
+                  <option value="NJ">New Jersey</option>
+                  <option value="NM">New Mexico</option>
+                  <option value="NY">New York</option>
+                  <option value="NC">North Carolina</option>
+                  <option value="ND">North Dakota</option>
+                  <option value="OH">Ohio</option>
+                  <option value="OK">Oklahoma</option>
+                  <option value="OR">Oregon</option>
+                  <option value="PA">Pennsylvania</option>
+                  <option value="RI">Rhode Island</option>
+                  <option value="SC">South Carolina</option>
+                  <option value="SD">South Dakota</option>
+                  <option value="TN">Tennessee</option>
+                  <option value="TX">Texas</option>
+                  <option value="UT">Utah</option>
+                  <option value="VT">Vermont</option>
+                  <option value="VA">Virginia</option>
+                  <option value="WA">Washington</option>
+                  <option value="WV">West Virginia</option>
+                  <option value="WI">Wisconsin</option>
+                  <option value="WY">Wyoming</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="d-zip">ZIP code</label>
+                <input id="d-zip" required name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="ZIP">
+              </div>
             </div>
             <fieldset>
               <legend>Vehicle type</legend>

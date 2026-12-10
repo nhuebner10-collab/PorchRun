@@ -58,7 +58,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-hei
 .hero{position:relative;overflow:hidden;padding:36px 0 44px}
 .hero::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:80%;background:radial-gradient(closest-side,rgba(15,94,75,.12),transparent 70%);pointer-events:none}
 .hero .wrap{display:grid;gap:32px;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--mint);color:var(--forest-deep);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px}
+.eyebrow{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%;gap:8px;background:var(--mint);color:var(--forest-deep);font-weight:700;font-size:13px;line-height:1.35;padding:7px 12px;border-radius:999px}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(244,185,66,.35)}
 .hero h1{font-size:44px;margin:16px 0 14px}
 .hero h1 em{font-style:italic;color:var(--forest)}

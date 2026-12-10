@@ -1,15 +1,15 @@
 /* PorchRun waitlist — page-specific styles (loads after ../styles.css) */
 .wl-top{background:var(--cream)}
-.wl-top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wl-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:auto;min-height:64px;padding-top:12px;padding-bottom:12px}
 .wl-top .brand img{height:36px;width:auto}
-.wl-area{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--forest-deep);background:var(--mint);padding:7px 11px;border-radius:999px}
+.wl-area{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;max-width:12em;font-size:12.5px;font-weight:700;line-height:1.25;color:var(--forest-deep);background:var(--mint);padding:7px 11px;border-radius:999px}
 .wl-area svg{width:14px;height:14px}
 
 /* Hero */
 .wl-hero{background:linear-gradient(165deg,var(--forest) 0%,var(--forest-deep) 100%);color:#fff;padding:30px 0 120px;position:relative;overflow:hidden}
 .wl-hero::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:-140px;top:-150px;background:rgba(244,185,66,.16)}
 .wl-hero::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;left:-110px;bottom:-90px;border:2px dashed rgba(244,185,66,.35)}
-.wl-hero .eyebrow{background:rgba(255,255,255,.12);color:#fff}
+.wl-hero .eyebrow{background:rgba(255,255,255,.12);color:#fff;flex-wrap:wrap;max-width:100%;line-height:1.35}
 .wl-hero h1{font-size:38px;margin:16px 0 12px;position:relative}
 .wl-hero h1 em{font-style:italic;color:var(--gold)}
 .wl-hero .lead{color:#D6E6DE;font-size:17px;margin:0;max-width:36ch;position:relative}
@@ -28,6 +28,8 @@
 .panel[hidden]{display:none}
 .panel-intro{margin:0 0 18px;font-size:14.5px;color:var(--muted)}
 .panel-intro b{color:var(--ink)}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) 6.75rem;gap:12px;align-items:start}
+.field-row .field{min-width:0}
 .freq .pills{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .freq .pill span{width:100%;justify-content:center;text-align:center}
 select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 42px 12px 14px;font:500 16px var(--sans);color:var(--ink);background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F5E4B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;appearance:none;-webkit-appearance:none;outline:none}
