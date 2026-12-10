@@ -73,7 +73,7 @@
 
         <!-- CUSTOMER PANEL -->
         <div class="panel" role="tabpanel" id="panel-customer" aria-labelledby="tab-customer">
-          <form class="wl-form" action="https://formsubmit.co/porchrunsignups@gmail.com" method="POST">
+          <form class="wl-form" novalidate action="https://formsubmit.co/porchrunsignups@gmail.com" method="POST">
             <input type="hidden" name="role" value="customer">
             <input type="hidden" name="_subject" value="PorchRun waitlist: customer">
             <input type="hidden" name="_template" value="table">
@@ -167,7 +167,7 @@
 
         <!-- DRIVER PANEL -->
         <div class="panel" role="tabpanel" id="panel-driver" aria-labelledby="tab-driver" hidden>
-          <form class="wl-form" action="https://formsubmit.co/porchrunsignups@gmail.com" method="POST">
+          <form class="wl-form" novalidate action="https://formsubmit.co/porchrunsignups@gmail.com" method="POST">
             <input type="hidden" name="role" value="driver">
             <input type="hidden" name="_subject" value="PorchRun waitlist: driver">
             <input type="hidden" name="_template" value="table">
@@ -357,6 +357,132 @@
   }
   fromHash();
   window.addEventListener('hashchange', fromHash);
+
+  // Native iOS validation focuses an off-screen or opacity:0 control and shows
+  // no bubble, so a tap on submit looks like it did nothing. Validate here instead.
+  var fieldMessages = {
+    name: 'Enter your name',
+    email: 'Enter a valid email',
+    phone: 'Enter your phone number',
+    state: 'Pick your state',
+    zip: 'Enter a 5-digit ZIP',
+    frequency: 'Choose how often',
+    vehicle: 'Choose a vehicle'
+  };
+
+  function groupChecked(form, name) {
+    var nodes = form.elements[name];
+    if (!nodes) return false;
+    if (typeof nodes.length !== 'number' || nodes.tagName) return !!nodes.checked;
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].checked) return true;
+    }
+    return false;
+  }
+
+  function messageFor(el) {
+    if (!el.name || el.name.charAt(0) === '_' || el.type === 'hidden' || el.disabled) return '';
+    if (el.type === 'radio') {
+      return groupChecked(el.form, el.name) ? '' : (fieldMessages[el.name] || 'Choose one');
+    }
+    if (el.name === 'state') return el.value ? '' : 'Pick your state';
+    if (el.name === 'zip') return /^[0-9]{5}$/.test(el.value.trim()) ? '' : 'Enter a 5-digit ZIP';
+    if (el.name === 'email') {
+      var email = el.value.trim();
+      if (!email || (el.validity && el.validity.typeMismatch)) return 'Enter a valid email';
+      return '';
+    }
+    if (!el.value || !el.value.trim()) return fieldMessages[el.name] || 'Fill out this field';
+    if (el.willValidate && !el.checkValidity()) return fieldMessages[el.name] || 'Check this field';
+    return '';
+  }
+
+  function anchorFor(el) {
+    if (el.type === 'radio') return el.closest('fieldset') || el.parentElement;
+    return el.closest('.field') || el.parentElement;
+  }
+
+  function setInvalid(el, on) {
+    var list = [el];
+    if (el.type === 'radio') {
+      var nodes = el.form.elements[el.name];
+      list = (nodes && typeof nodes.length === 'number' && !nodes.tagName) ? nodes : [el];
+    }
+    for (var i = 0; i < list.length; i++) {
+      if (on) list[i].setAttribute('aria-invalid', 'true');
+      else list[i].removeAttribute('aria-invalid');
+    }
+  }
+
+  function showFieldMessage(el, text) {
+    var anchor = anchorFor(el);
+    if (!anchor) return;
+    var msg = anchor.querySelector('.field-error');
+    if (!text) {
+      if (msg) msg.remove();
+      anchor.classList.remove('is-invalid');
+      setInvalid(el, false);
+      return;
+    }
+    if (!msg) {
+      msg = document.createElement('p');
+      msg.className = 'field-error';
+      msg.setAttribute('role', 'alert');
+      anchor.appendChild(msg);
+    }
+    msg.textContent = text;
+    anchor.classList.add('is-invalid');
+    setInvalid(el, true);
+  }
+
+  function fieldsIn(form) {
+    var seen = {};
+    var list = [];
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name.charAt(0) === '_' || el.type === 'hidden' || el.type === 'submit' || el.disabled) return;
+      if (el.type === 'radio') {
+        if (seen[el.name]) return;
+        seen[el.name] = true;
+      }
+      list.push(el);
+    });
+    return list;
+  }
+
+  function onFieldEdited(e) {
+    var el = e.target;
+    if (!el || !el.form || !el.name) return;
+    showFieldMessage(el, messageFor(el));
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('form.wl-form'), function (form) {
+    form.addEventListener('input', onFieldEdited);
+    form.addEventListener('change', onFieldEdited);
+    form.addEventListener('submit', function (e) {
+      var first = null;
+      fieldsIn(form).forEach(function (el) {
+        var text = messageFor(el);
+        showFieldMessage(el, text);
+        if (text && !first) first = el;
+      });
+      if (first) {
+        e.preventDefault();
+        var anchor = anchorFor(first);
+        if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({ block: 'center' });
+        if (first.focus) first.focus({ preventScroll: true });
+        return;
+      }
+      var btn = form.querySelector('button[type=submit]');
+      if (btn && btn.getAttribute('aria-disabled') === 'true') {
+        e.preventDefault();
+        return;
+      }
+      if (!btn) return;
+      btn.textContent = 'Sending…';
+      btn.setAttribute('aria-disabled', 'true');
+      window.setTimeout(function () { btn.disabled = true; }, 0);
+    });
+  });
 
   // Thank-you state: FormSubmit redirects here with ?joined=1 (see _next in each form).
   var params = new URLSearchParams(location.search);
