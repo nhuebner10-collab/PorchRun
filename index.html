@@ -46,11 +46,10 @@
         same endpoint; the hidden "role" field (customer / driver) and the
         _subject value tell the two lists apart in the email Nick receives.
 
-        ENDPOINT: both <form> tags post to FormSubmit's random alias for this
-        form (activated), so the destination email address is not exposed in
-        the page source. The alias is a form-specific string; to change the
-        destination or re-create it, submit once to
-        https://formsubmit.co/<email> and use the new alias from the activation email.
+        ENDPOINT: both <form> tags currently post to the plain email
+        porchrunsignups@gmail.com, pending FormSubmit activation. After
+        activation, swap the action URL to the new random alias from the
+        activation email so the destination address is not left in the page.
 
         Hidden fields: _subject, _template=table, _next (redirect after a real
         submit; shows the thank-you card via ?joined=1), _honey (spam trap, must
@@ -74,7 +73,7 @@
 
         <!-- CUSTOMER PANEL -->
         <div class="panel" role="tabpanel" id="panel-customer" aria-labelledby="tab-customer">
-          <form class="wl-form" action="https://formsubmit.co/9e8b82c7ce177c7dcd56c1d7b15f7652" method="POST">
+          <form class="wl-form" action="https://formsubmit.co/porchrunsignups@gmail.com" method="POST">
             <input type="hidden" name="role" value="customer">
             <input type="hidden" name="_subject" value="PorchRun waitlist: customer">
             <input type="hidden" name="_template" value="table">
@@ -168,7 +167,7 @@
 
         <!-- DRIVER PANEL -->
         <div class="panel" role="tabpanel" id="panel-driver" aria-labelledby="tab-driver" hidden>
-          <form class="wl-form" action="https://formsubmit.co/9e8b82c7ce177c7dcd56c1d7b15f7652" method="POST">
+          <form class="wl-form" action="https://formsubmit.co/porchrunsignups@gmail.com" method="POST">
             <input type="hidden" name="role" value="driver">
             <input type="hidden" name="_subject" value="PorchRun waitlist: driver">
             <input type="hidden" name="_template" value="table">
