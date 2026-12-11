@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F5E4B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PorchRun">
+<title>PorchRun Driver</title>
+<meta name="description" content="PorchRun driver demo. Go online, accept a trip, and open Google Maps for directions to the store and the porch.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../assets/porchrun-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="driver.css">
+</head>
+<body class="driver-app">
+<div class="shell" id="shell">
+  <div class="demo-banner">Demo mode · Sample orders, not a live service</div>
+  <header class="top">
+    <img class="logo" src="../assets/porchrun-wordmark.svg" alt="PorchRun">
+    <span class="role-pill">Driver</span>
+  </header>
+  <main class="view" id="view"></main>
+  <nav class="tabbar" aria-label="Driver">
+    <button type="button" data-action="tab" data-tab="home">Home</button>
+    <button type="button" data-action="tab" data-tab="earnings">Earnings</button>
+  </nav>
+</div>
+<noscript><p class="demo-banner">PorchRun Driver needs JavaScript for this demo.</p></noscript>
+<script src="driver-data.js"></script>
+<script src="driver.js"></script>
+</body>
+</html>
