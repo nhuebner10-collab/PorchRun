@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order delivery — PorchRun</title>
+<meta name="description" content="Order Pickup &amp; Deliver or Shop &amp; Deliver from a store near you. PorchRun brings it to your porch.">
+<link rel="icon" href="../assets/porchrun-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="order.css">
+<script>
+if (/[?&]ordered=1(?:&|$)/.test(location.search)) document.documentElement.className += " is-ordered";
+</script>
+</head>
+<body class="order-page">
+
+<header class="ord-top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PorchRun home"><img src="../assets/porchrun-wordmark.svg" alt="PorchRun"></a>
+    <a class="ord-back" href="../index.html">Waitlist</a>
+  </div>
+</header>
+
+<main>
+  <section class="ord-hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span> Alma area, and any town you type</span>
+      <h1>A store near you, <em>delivered to your porch.</em></h1>
+      <p class="lead">Pick a store, check what's in stock on their site, and send the order. Pickup &amp; Deliver brings a paid pickup order. Shop &amp; Deliver shops your list, with a substitute on each item.</p>
+      <div class="ord-modes">
+        <span>Pickup &amp; Deliver</span>
+        <span>Shop &amp; Deliver</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ord-shell">
+    <div class="wrap">
+      <div class="ord-flow" id="order-flow">
+        <!--
+        Orders POST to FormSubmit.co, same inbox as the waitlist.
+        _next returns to this page with ?ordered=1. _honey is the spam trap.
+        Captcha stays on (FormSubmit's default).
+
+        STRIPE IS NOT CONNECTED.
+        Pickup & Deliver: the customer already paid the store. PorchRun later
+        collects the delivery fee and an optional tip.
+        Shop & Deliver: a temporary card hold for the estimated item total,
+        a buffer, and the delivery fee. The final charge is the store receipt
+        plus the delivery fee plus any tip.
+        Set ORDER_CHECKOUT_URL in order.js to a Stripe Payment Link or
+        Checkout URL. Until then this form only emails the order.
+        -->
+        <form class="ord-stack" id="order-form" novalidate action="https://formsubmit.co/porchrunsignups@gmail.com" method="POST" accept-charset="UTF-8">
+          <input type="hidden" name="role" value="order">
+          <input type="hidden" name="_subject" id="field-subject" value="PorchRun order">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://nhuebner10-collab.github.io/PorchRun/order/?ordered=1">
+          <input class="hp" type="text" name="_honey" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="place" id="field-place" value="">
+          <input type="hidden" name="store_name" id="field-store-name" value="">
+          <input type="hidden" name="store_town" id="field-store-town" value="">
+          <input type="hidden" name="store_category" id="field-store-category" value="">
+          <input type="hidden" name="store_address" id="field-store-address" value="">
+          <input type="hidden" name="store_website" id="field-store-website" value="">
+          <input type="hidden" name="order_mode" id="field-order-mode" value="">
+          <input type="hidden" name="item_count" id="field-item-count" value="0">
+          <input type="hidden" name="payment" id="field-payment" value="">
+          <textarea class="offscreen" name="items" id="items-field" readonly></textarea>
+
+          <section class="ord-card" id="place-section">
+            <h2>Where are you?</h2>
+            <p class="ord-lead">Start with a launch-area town, or type any ZIP or town in the U.S.</p>
+            <p class="load-status" id="place-status">Loading towns…</p>
+            <div class="town-pills" id="town-pills" role="group" aria-label="Launch towns"></div>
+            <div class="place-row">
+              <div class="field">
+                <label for="place-query">ZIP code or town</label>
+                <input id="place-query" type="text" maxlength="60" autocomplete="off" placeholder="54610 or Alma">
+              </div>
+              <button class="btn btn-primary" id="place-go" type="button">Show stores</button>
+            </div>
+            <p class="place-message" id="place-message" role="status"></p>
+            <noscript><p class="store-note">Turn on JavaScript to choose a store and send an order.</p></noscript>
+          </section>
+
+          <section class="ord-card" id="store-section">
+            <h2 id="store-heading">Choose a store</h2>
+            <p class="ord-lead" id="store-lead" aria-live="polite">Pick a town or ZIP to see Dollar General, Dollar Tree, hardware stores, and a card for any other shop.</p>
+            <p class="store-note" id="store-note" hidden></p>
+            <div class="store-list" id="store-list" role="radiogroup" aria-label="Stores"></div>
+            <p class="field-error" id="store-error" hidden role="alert"></p>
+          </section>
+
+          <section class="ord-card" id="details" hidden>
+            <h2>Your order</h2>
+            <p class="order-from" id="order-from"></p>
+            <div class="tabs" role="tablist" aria-label="How should we handle this order">
+              <button class="tab" id="tab-pickup" type="button" role="tab" data-mode="pickup" aria-controls="panel-pickup" aria-selected="false">Pickup &amp; Deliver</button>
+              <button class="tab" id="tab-shop" type="button" role="tab" data-mode="shop" aria-controls="panel-shop" aria-selected="false" tabindex="-1">Shop &amp; Deliver</button>
+            </div>
+            <p class="mode-note" id="mode-note"></p>
+
+            <fieldset class="panel" id="panel-pickup" role="tabpanel" aria-labelledby="tab-pickup" hidden disabled>
+              <legend class="sr-only">Pickup order</legend>
+              <ol class="order-steps">
+                <li>
+                  <div>
+                    <b>Order on the store site.</b>
+                    Place a pickup order, pay the store directly, and set substitutes there.
+                    <a class="btn btn-ghost btn-sm" id="pickup-browse" target="_blank" rel="noopener noreferrer" hidden>Browse store site<span class="sr-only"> (opens in a new tab)</span></a>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <b>Tell us which order to pick up.</b>
+                    <div class="field">
+                      <label for="pickup-number">Pickup order or confirmation number</label>
+                      <input id="pickup-number" name="store_order_number" type="text" maxlength="40" autocomplete="off" placeholder="Confirmation number">
+                    </div>
+                    <div class="field">
+                      <label for="pickup-name">Name on the store order</label>
+                      <input id="pickup-name" name="pickup_name" type="text" maxlength="80" autocomplete="name" placeholder="Name on the pickup order">
+                    </div>
+                    <div class="field">
+                      <label for="pickup-backup">Backup note <span class="opt">optional</span></label>
+                      <input id="pickup-backup" name="backup_note" type="text" maxlength="200" autocomplete="off" placeholder="If the counter can't find it, call me">
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <div>
+                    <b>Tell us where to deliver it.</b>
+                    The address, phone, and delivery window are just below.
+                  </div>
+                </li>
+              </ol>
+            </fieldset>
+
+            <fieldset class="panel" id="panel-shop" role="tabpanel" aria-labelledby="tab-shop" hidden disabled>
+              <legend class="sr-only">Shopping list</legend>
+              <p id="shop-browse-missing" hidden>Add a store website on the Other store card if you want a link here. You can still name the items.</p>
+              <a class="btn btn-ghost btn-sm" id="shop-browse" target="_blank" rel="noopener noreferrer" hidden>Browse store site<span class="sr-only"> (opens in a new tab)</span></a>
+              <div id="item-list" class="item-list"></div>
+              <button class="btn btn-ghost btn-block" id="add-item" type="button">Add another item</button>
+            </fieldset>
+
+            <fieldset id="delivery-fields">
+              <legend>Delivery</legend>
+              <div class="field-row two">
+                <div class="field">
+                  <label for="cust-name">Your name</label>
+                  <input id="cust-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Your name">
+                </div>
+                <div class="field">
+                  <label for="cust-email">Email</label>
+                  <input id="cust-email" name="email" type="email" maxlength="120" inputmode="email" autocomplete="email" placeholder="you@example.com">
+                </div>
+              </div>
+              <div class="field">
+                <label for="cust-phone">Phone</label>
+                <input id="cust-phone" name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123">
+                <p class="hint">So the driver can reach you about a substitute or the drop-off.</p>
+              </div>
+              <div class="field">
+                <label for="cust-address">Delivery address</label>
+                <input id="cust-address" name="address" type="text" maxlength="120" autocomplete="shipping address-line1" placeholder="Street address">
+              </div>
+              <div class="field-row city">
+                <div class="field">
+                  <label for="cust-city">City</label>
+                  <input id="cust-city" name="city" type="text" maxlength="60" autocomplete="shipping address-level2" placeholder="City">
+                </div>
+                <div class="field">
+                  <label for="cust-state">State</label>
+                  <select id="cust-state" name="state" autocomplete="shipping address-level1">
+                    <option value="" selected>Select</option>
+                    <option value="AL">Alabama</option>
+                    <option value="AK">Alaska</option>
+                    <option value="AZ">Arizona</option>
+                    <option value="AR">Arkansas</option>
+                    <option value="CA">California</option>
+                    <option value="CO">Colorado</option>
+                    <option value="CT">Connecticut</option>
+                    <option value="DE">Delaware</option>
+                    <option value="DC">District of Columbia</option>
+                    <option value="FL">Florida</option>
+                    <option value="GA">Georgia</option>
+                    <option value="HI">Hawaii</option>
+                    <option value="ID">Idaho</option>
+                    <option value="IL">Illinois</option>
+                    <option value="IN">Indiana</option>
+                    <option value="IA">Iowa</option>
+                    <option value="KS">Kansas</option>
+                    <option value="KY">Kentucky</option>
+                    <option value="LA">Louisiana</option>
+                    <option value="ME">Maine</option>
+                    <option value="MD">Maryland</option>
+                    <option value="MA">Massachusetts</option>
+                    <option value="MI">Michigan</option>
+                    <option value="MN">Minnesota</option>
+                    <option value="MS">Mississippi</option>
+                    <option value="MO">Missouri</option>
+                    <option value="MT">Montana</option>
+                    <option value="NE">Nebraska</option>
+                    <option value="NV">Nevada</option>
+                    <option value="NH">New Hampshire</option>
+                    <option value="NJ">New Jersey</option>
+                    <option value="NM">New Mexico</option>
+                    <option value="NY">New York</option>
+                    <option value="NC">North Carolina</option>
+                    <option value="ND">North Dakota</option>
+                    <option value="OH">Ohio</option>
+                    <option value="OK">Oklahoma</option>
+                    <option value="OR">Oregon</option>
+                    <option value="PA">Pennsylvania</option>
+                    <option value="RI">Rhode Island</option>
+                    <option value="SC">South Carolina</option>
+                    <option value="SD">South Dakota</option>
+                    <option value="TN">Tennessee</option>
+                    <option value="TX">Texas</option>
+                    <option value="UT">Utah</option>
+                    <option value="VT">Vermont</option>
+                    <option value="VA">Virginia</option>
+                    <option value="WA">Washington</option>
+                    <option value="WV">West Virginia</option>
+                    <option value="WI">Wisconsin</option>
+                    <option value="WY">Wyoming</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cust-zip">ZIP</label>
+                  <input id="cust-zip" name="zip" type="text" inputmode="numeric" maxlength="5" autocomplete="shipping postal-code" placeholder="ZIP">
+                </div>
+              </div>
+              <fieldset class="window" id="window-field">
+                <legend>Preferred delivery window</legend>
+                <div class="pills">
+                  <label class="pill"><input type="radio" name="delivery_window" value="Morning (8am-noon)"><span>Morning (8–noon)</span></label>
+                  <label class="pill"><input type="radio" name="delivery_window" value="Afternoon (noon-4pm)"><span>Afternoon (noon–4)</span></label>
+                  <label class="pill"><input type="radio" name="delivery_window" value="Evening (4-8pm)"><span>Evening (4–8)</span></label>
+                  <label class="pill"><input type="radio" name="delivery_window" value="Flexible"><span>Flexible</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="dropoff">Drop-off notes <span class="opt">optional</span></label>
+                <textarea id="dropoff" name="dropoff_notes" maxlength="400" placeholder="Porch, side door, call when you arrive"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="pay-note" id="payment-note">
+              <b id="payment-title">What you pay</b>
+              <p id="payment-body"></p>
+            </div>
+            <button class="btn btn-primary btn-block" id="submit-order" type="submit">Send this order</button>
+            <p class="ord-privacy">We'll use this only to deliver your order and confirm the fee. PorchRun is an independent service and is not affiliated with any retailer.</p>
+          </section>
+        </form>
+      </div>
+
+      <div class="ord-card thanks" id="thanks" role="status" aria-live="polite">
+        <div class="thanks-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+        </div>
+        <h2>Order sent</h2>
+        <p>PorchRun has your order. We'll confirm the delivery and the fee. Card checkout isn't connected yet, so you haven't been charged.</p>
+        <a class="btn btn-primary" id="pay-link" hidden>Continue to payment</a>
+        <a class="btn btn-ghost" href="index.html">Send another order</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="PorchRun home"><img src="../assets/porchrun-wordmark-light.svg" alt="PorchRun"></a>
+    <div class="legal" style="margin-top:20px">
+      <strong>Independent service. Not affiliated with any retailer.</strong>
+      <a class="ord-foot-link" href="../index.html">Waitlist</a>
+      <a class="ord-foot-link" href="../driver/">Driver app preview</a>
+    </div>
+  </div>
+</footer>
+
+<script src="order.js"></script>
+</body>
+</html>
